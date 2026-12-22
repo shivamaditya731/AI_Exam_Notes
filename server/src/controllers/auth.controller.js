@@ -25,4 +25,19 @@ async function googleAuth(req,res) {
     })
 }
 }
-module.exports={googleAuth};
+
+
+async function logOut(req,res) {
+    try{
+        await res.clearCookie("token");
+        res.status(200).json({
+            message:"Logged out successfully"
+        });
+    }
+    catch(err){
+        return res.status(500).json({
+        message:`Logout ${err}`
+    })
+    }
+}
+module.exports={googleAuth,logOut};

@@ -3,6 +3,8 @@ import { easeIn, easeInOut, motion, spring } from "motion/react"
 import { FcGoogle } from "react-icons/fc";
 import { signInWithPopup } from 'firebase/auth';
 import { auth, provider } from '../utils/firebase';
+import axios from 'axios'
+import { serverUrl } from '../App';
 const Auth = () => {
     const handleGoogleAuth=async()=>{
         try{
@@ -10,8 +12,12 @@ const Auth = () => {
             const User=response.user;
             const name=User.displayName;
             const email=User.email;
+            const result=await axios.post(serverUrl+"/api/auth/google",{name,email},{
+                withCredentials:true
+            })
+            console.log(result.data);
         } catch(error){
-
+            console.log("Error");
         }
    
     }
